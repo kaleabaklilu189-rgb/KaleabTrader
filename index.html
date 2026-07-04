@@ -1,0 +1,1115 @@
+<!DOCTYPE html>
+<html lang="am" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kaleab Trader - የForex ሙሉ ስልጠና</title>
+    <!-- Tailwind CSS for modern design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for professional icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            500: '#22c55e',
+                            600: '#16a34a',
+                            700: '#15803d',
+                            900: '#14532d',
+                            darkBg: '#0b0f19',
+                            cardBg: '#161e2e',
+                            border: '#1f2937'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0b0f19;
+            color: #f3f4f6;
+        }
+        /* Custom scrollbar for premium look */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0b0f19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #1f2937;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #22c55e;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-brand-darkBg/90 backdrop-blur-md border-b border-brand-border px-4 py-3 sm:px-8">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-2">
+                <div class="bg-brand-500 text-brand-darkBg p-2 rounded-lg font-bold text-xl flex items-center justify-center shadow-lg shadow-brand-500/20">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+                <span class="text-xl font-extrabold tracking-wider bg-gradient-to-r from-white to-brand-500 bg-clip-text text-transparent">
+                    KALEAB TRADER
+                </span>
+            </a>
+            
+            <!-- Mobile Menu Toggle -->
+            <button onclick="toggleMobileMenu()" class="md:hidden text-gray-300 hover:text-white focus:outline-none">
+                <i class="fa-solid fa-bars text-2xl" id="menu-icon"></i>
+            </button>
+
+            <!-- Desktop Navigation Links -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#about" class="text-gray-300 hover:text-brand-500 transition-colors">ስለ እኛ</a>
+                <a href="#courses" class="text-gray-300 hover:text-brand-500 transition-colors">የስልጠና ክፍሎች</a>
+                <a href="#simulator" class="text-gray-300 hover:text-brand-500 transition-colors">የሙከራ ሲሙሌተር</a>
+                <a href="#calculator" class="text-gray-300 hover:text-brand-500 transition-colors">የስጋት ማስያ</a>
+                <a href="#quiz" class="text-gray-300 hover:text-brand-500 transition-colors">መፈተኛ ጥያቄዎች</a>
+                <a href="#contact" class="bg-brand-500 hover:bg-brand-600 text-brand-darkBg px-4 py-2 rounded-lg font-bold transition-transform transform hover:scale-105">VIP ቻናል ተቀላቀል</a>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Menu Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden mt-3 space-y-3 pb-3 border-t border-brand-border">
+            <a href="#about" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-brand-500 py-1">ስለ እኛ</a>
+            <a href="#courses" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-brand-500 py-1">የስልጠና ክፍሎች</a>
+            <a href="#simulator" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-brand-500 py-1">የሙከራ ሲሙሌተር</a>
+            <a href="#calculator" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-brand-500 py-1">የስጋት ማስያ</a>
+            <a href="#quiz" onclick="toggleMobileMenu()" class="block text-gray-300 hover:text-brand-500 py-1">መፈተኛ ጥያቄዎች</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block bg-brand-500 text-brand-darkBg px-4 py-2 rounded-lg font-bold text-center">VIP ቻናል ተቀላቀል</a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative py-16 sm:py-24 px-4 sm:px-8 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-brand-900/40 via-brand-darkBg to-brand-darkBg overflow-hidden border-b border-brand-border">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center relative z-10">
+            <div>
+                <span class="inline-block px-3 py-1 bg-brand-500/10 text-brand-500 border border-brand-500/20 rounded-full text-xs font-semibold mb-4 tracking-wider">
+                    <i class="fa-solid fa-graduation-cap mr-1"></i> የተሟላ የFOREX ትምህርት መድረክ
+                </span>
+                <h1 class="text-4xl sm:text-6xl font-black tracking-tight leading-tight mb-6">
+                    ከጀማሪ እስከ ከፍተኛ ደረጃ <br>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-emerald-400">ፕሮፌሽናል ትሬደር</span> ይሁኑ!
+                </h1>
+                <p class="text-gray-400 text-base sm:text-lg mb-8 leading-relaxed max-w-xl">
+                    እንኳን ወደ **Kaleab Trader** በደህና መጡ! እዚህ የፎሬክስ ገበያን በጥልቀት በመረዳት፣ ቴክኒካል እና ፈንደሜንታል ትንተናዎችን በመጠቀም እንዲሁም የስነ-ልቦና ጥንካሬን በማዳበር ቋሚ ትርፋማ የሚሆኑበትን ምስጢር ይማራሉ።
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <a href="#courses" class="bg-brand-500 hover:bg-brand-600 text-brand-darkBg font-bold px-8 py-4 rounded-xl shadow-lg shadow-brand-500/30 transition-all text-center">
+                        ትምህርቱን ጀምር <i class="fa-solid fa-arrow-right ml-2"></i>
+                    </a>
+                    <a href="#simulator" class="border border-brand-border hover:border-gray-500 bg-brand-cardBg/60 text-white font-semibold px-8 py-4 rounded-xl transition-all text-center">
+                        በሲሙሌተር ተለማመድ <i class="fa-solid fa-play ml-2 text-brand-500"></i>
+                    </a>
+                </div>
+            </div>
+            <!-- Decorative Visual Mockup -->
+            <div class="relative flex justify-center lg:justify-end">
+                <div class="relative w-full max-w-lg bg-brand-cardBg border border-brand-border rounded-2xl p-6 shadow-2xl">
+                    <div class="flex justify-between items-center mb-4 border-b border-brand-border pb-3">
+                        <div class="flex items-center space-x-2">
+                            <span class="w-3 h-3 rounded-full bg-red-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-yellow-500"></span>
+                            <span class="w-3 h-3 rounded-full bg-green-500"></span>
+                        </div>
+                        <span class="text-xs text-gray-500 font-mono">XAUUSD - Live Analysis</span>
+                    </div>
+                    <div class="h-48 flex items-end space-x-3 justify-center py-4 bg-brand-darkBg/50 rounded-lg relative overflow-hidden">
+                        <!-- Simulated Charts Candles -->
+                        <div class="w-4 h-24 bg-red-500/30 border border-red-500 relative rounded-sm flex items-center justify-center">
+                            <div class="absolute h-32 w-0.5 bg-red-500"></div>
+                        </div>
+                        <div class="w-4 h-32 bg-brand-500/30 border border-brand-500 relative rounded-sm flex items-center justify-center">
+                            <div class="absolute h-40 w-0.5 bg-brand-500"></div>
+                        </div>
+                        <div class="w-4 h-20 bg-red-500/30 border border-red-500 relative rounded-sm flex items-center justify-center">
+                            <div class="absolute h-28 w-0.5 bg-red-500"></div>
+                        </div>
+                        <div class="w-4 h-40 bg-brand-500/30 border border-brand-500 relative rounded-sm flex items-center justify-center">
+                            <div class="absolute h-48 w-0.5 bg-brand-500"></div>
+                        </div>
+                        <div class="w-4 h-28 bg-brand-500/30 border border-brand-500 relative rounded-sm flex items-center justify-center">
+                            <div class="absolute h-36 w-0.5 bg-brand-500"></div>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2 mt-4">
+                        <div class="bg-brand-darkBg/60 p-2 rounded-lg text-center border border-brand-border">
+                            <p class="text-[10px] text-gray-500">Win Rate</p>
+                            <p class="text-sm font-bold text-brand-500">84.2%</p>
+                        </div>
+                        <div class="bg-brand-darkBg/60 p-2 rounded-lg text-center border border-brand-border">
+                            <p class="text-[10px] text-gray-500">Risk-to-Reward</p>
+                            <p class="text-sm font-bold text-brand-500">1:3</p>
+                        </div>
+                        <div class="bg-brand-darkBg/60 p-2 rounded-lg text-center border border-brand-border">
+                            <p class="text-[10px] text-gray-500">Daily Pips</p>
+                            <p class="text-sm font-bold text-brand-500">+150</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Courses Section (Tabs & Detailed Education) -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-8 py-16 flex-grow">
+        <section id="courses" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">የስልጠና ክፍሎች (Course Syllabus)</h2>
+                <p class="text-gray-400">ከመሰረታዊ የገበያ ጽንሰ-ሀሳብ ጀምሮ እስከ ከፍተኛ ደረጃ የላቁ የባንኮች እና የትላልቅ ተቋማት ስልት ድረስ ሁሉንም በአንድ ቦታ ይማሩ።</p>
+            </div>
+
+            <!-- Tab Buttons -->
+            <div class="flex flex-wrap justify-center gap-2 mb-8 bg-brand-cardBg p-1.5 rounded-xl border border-brand-border max-w-xl mx-auto">
+                <button onclick="switchTab('beginner')" id="tab-beginner" class="flex-1 min-w-[120px] py-3 px-4 rounded-lg font-bold text-sm transition-all bg-brand-500 text-brand-darkBg">
+                    <i class="fa-solid fa-seedling mr-1"></i> ጀማሪ (Beginner)
+                </button>
+                <button onclick="switchTab('intermediate')" id="tab-intermediate" class="flex-1 min-w-[120px] py-3 px-4 rounded-lg font-bold text-sm transition-all text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-chart-line mr-1"></i> መካከለኛ (Intermediate)
+                </button>
+                <button onclick="switchTab('advanced')" id="tab-advanced" class="flex-1 min-w-[120px] py-3 px-4 rounded-lg font-bold text-sm transition-all text-gray-400 hover:text-white">
+                    <i class="fa-solid fa-bolt mr-1"></i> ከፍተኛ (Advanced)
+                </button>
+            </div>
+
+            <!-- Tab Contents -->
+            <div id="course-content" class="bg-brand-cardBg border border-brand-border rounded-2xl p-6 sm:p-10 shadow-xl">
+                <!-- Beginner Content -->
+                <div id="content-beginner" class="space-y-8">
+                    <div class="flex items-center space-x-4 border-b border-brand-border pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-500 text-2xl">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold">ምዕራፍ 1፡ መሰረታዊ የፎሬክስ እውቀት</h3>
+                            <p class="text-sm text-gray-400">የአለም ትልቁን የገንዘብ ገበያ መገበያያ መንገድ ይረዱ።</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-question-circle mr-2"></i>ፎሬክስ (Forex) ምንድን ነው?</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                ፎሬክስ (Foreign Exchange - FX) ማለት የአገራትን ገንዘቦች አንዱን በሌላው የመለወጫ ገበያ ነው። በየቀኑ ከ 7 ትሪሊዮን ዶላር በላይ የሚገበያይበት የአለማችን ግዙፉ የፋይናንስ ገበያ ነው። መገበያየት ማለት ሁልጊዜ አንድን ገንዘብ ገዝቶ ሌላኛውን መሸጥን ያካትታል።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-comments-dollar mr-2"></i>የገንዘብ ጥንዶች (Currency Pairs)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                በፎሬክስ ውስጥ ገንዘቦች በጥንድ ነው የሚገበያዩት። ለምሳሌ <strong>EUR/USD</strong>። <br>
+                                - <strong>EUR (Base Currency)</strong>: ዋናው መገበያያ ገንዘብ ሲሆን ሁሌም ዋጋው 1 ነው።<br>
+                                - <strong>USD (Quote Currency)</strong>: ተለዋጭ ገንዘብ ሲሆን፣ 1 ዩሮን ለመግዛት ስንት ዶላር እንደሚያስፈልግ ይገልፃል።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-calculator mr-2"></i>ፒፕ እና ሎት (Pips & Lot Sizes)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                - **Pip (Percentage in Point)**: የዋጋ ለውጥን የምንለካበት ትንሿ መለኪያ ናት። በአብዛኛው ከነጥብ በኋላ ያለው 4ኛ ዲጂት ነው።<br>
+                                - **Lot Size**: በገበያው ውስጥ የምንገበያየው የገንዘብ መጠን ሲሆን 3 አይነት ነው፡ Standard (100,000), Mini (10,000), Micro (1,000)።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-compress mr-2"></i>ሌቨሬጅ እና ማርጅን (Leverage & Margin)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                - **Leverage (የጉልበት ማባዣ)**: ብሮከርዎ አነስተኛ ካፒታል ይዘው ትልቅ የገበያ ቦታ እንዲይዙ የሚሰጥዎት ብድር ወይም ማባዣ ነው። ለምሳሌ 1:100 ሌቨሬጅ ማለት በ $100 አካውንት የ $10,000 ዋጋ መገበያየት ይችላሉ ማለት ነው።<br>
+                                - **Margin**: ትሬድ ለመክፈት አካውንቶ ውስጥ መኖር ያለበት ዝቅተኛው የዋስትና መጠን ነው።
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Intermediate Content -->
+                <div id="content-intermediate" class="hidden space-y-8">
+                    <div class="flex items-center space-x-4 border-b border-brand-border pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-500 text-2xl">
+                            <i class="fa-solid fa-chart-line"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold">ምዕራፍ 2፡ የቴክኒክ ትንተና እና ቻርት አነባብ</h3>
+                            <p class="text-sm text-gray-400">ስዕላዊ መረጃዎችን በማየት ወደፊት የሚከሰተውን ዋጋ ይገምቱ።</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-arrows-up-down mr-2"></i>ደጋፊና ተከላካይ (Support & Resistance)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                - **Support (ደጋፊ መስመር)**: ዋጋው እየወረደ መጥቶ ከዛ በታች እንዳይወርድ የሚገፋበት እና ብዙ ገዢዎች የሚገቡበት የዋጋ ጣራ ነው።<br>
+                                - **Resistance (ተከላካይ መስመር)**: ዋጋው እየጨመረ ሄዶ ከዚያ በላይ እንዳይወጣ የሚከላከል እና ሻጮች የሚበረክቱበት የዋጋ ጣሪያ ነው።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-chart-bar mr-2"></i>የጃፓን ሻማዎች (Candlestick Anatomy)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                እያንዳንዱ ሻማ በአንድ የተወሰነ ጊዜ ውስጥ የነበረውን የገበያ ግልፅ ሁኔታ ያሳየናል። ዋና ዋና ክፍሎቹ: Open (መክፈቻ), Close (መዝጊያ), High (ከፍተኛ ዋጋ), Low (ዝቅተኛ ዋጋ) እና Body (የሻማው አካል) ናቸው። እንደ Hammer እና Engulfing ያሉ ሻማዎች የገበያ መቀልበስን ያሳያሉ።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-compass mr-2"></i>የገበያ አቅጣጫ (Market Trends)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                ገበያው በሶስት አቅጣጫዎች ይጓዛል፡<br>
+                                - **Uptrend (እየጨመረ የሚሄድ)**: ከፍ ያሉ ጫፎችን እና ከፍ ያሉ መሠረቶችን (Higher Highs & Higher Lows) በመስራት የሚሄድ ገበያ።<br>
+                                - **Downtrend (እየቀነሰ የሚሄድ)**: ዝቅ ያሉ ጫፎች (Lower Highs & Lower Lows)።<br>
+                                - **Ranging (የማይወሰን)**: በአንድ ወሰን ውስጥ ብቻ የሚንቀሳቀስ።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-layer-group mr-2"></i>ቻርት ፓተርኖች (Chart Patterns)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                በገበያ ላይ ደጋግመው የሚከሰቱ የዋጋ ቅርጾች ናቸው። ለምሳሌ <strong>Head and Shoulders</strong>, <strong>Double Top/Bottom</strong> እና <strong>Triangles</strong>። እነዚህን በማወቅ ገበያው ወደ የትኛው አቅጣጫ ሊፈነዳ እንደሚችል አስቀድመን መገመት እንችላለን።
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Advanced Content -->
+                <div id="content-advanced" class="hidden space-y-8">
+                    <div class="flex items-center space-x-4 border-b border-brand-border pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-brand-500/10 flex items-center justify-center text-brand-500 text-2xl">
+                            <i class="fa-solid fa-bolt"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl sm:text-2xl font-bold">ምዕራፍ 3፡ ፕሮፌሽናል ስልቶች እና የስጋት አስተዳደር</h3>
+                            <p class="text-sm text-gray-400">የትላልቅ ባንኮችን እንቅስቃሴ በመከተል በከፍተኛ የስኬት ፍጥነት ይገበያዩ።</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-shield-halved mr-2"></i>የአንድ በመቶ ህግ (1% Risk Management Rule)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                ፕሮፌሽናል ትሬደሮች በአንድ ትሬድ ላይ ከአጠቃላይ አካውንታቸው ከ 1% እስከ 2% በላይ ፈጽሞ አደጋ ላይ አይጥሉም። ይህም ማለት የ $1,000 አካውንት ካሎት በአንድ ትሬድ ሊያጡ የሚችሉት ከፍተኛው ገንዘብ $10 (ወይም $20) ብቻ መሆን አለበት። ይህ በገበያው ውስጥ ለረጅም ጊዜ እንድንቆይ ያደርገናል።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-building-columns mr-2"></i>ስማርት መኒ ኮንሴፕት (Smart Money Concepts - SMC)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                ይህ ስልት ትላልቅ ባንኮች እና ተቋማት (Institutions) ገበያውን እንዴት እንደሚያንቀሳቅሱ በመረዳት አብረን ለመግባት የምንጠቀምበት ነው። ዋና ዋና ነገሮች፡<br>
+                                - **Order Blocks**: ባንኮች ትልቅ ትዕዛዝ የሚያስቀምጡባቸው ዞኖች።<br>
+                                - **Liquidity (ፈሳሽነት)**: የችርቻሮ ትሬደሮች Stop Loss የተቀመጠባቸው ዞኖች ሲሆኑ ባንኮች ያንን በመውሰድ ገበያውን ያዞሩታል።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-brain mr-2"></i>ትሬዲንግ ስነ-ልቦና (Trading Psychology)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                ፎሬክስ 80% ስነ-ልቦና እና 20% እውቀት ነው። ስግብግብነትን (Greed) እና ፍርሃትን (Fear) መቆጣጠር፣ ትዕግስት ማሳየት እና ያወጡትን የንግድ እቅድ (Trading Plan) ያለምንም ማመንታት መተግበር ትልቁ የስኬት ሚስጥር ነው።
+                            </p>
+                        </div>
+                        <div class="bg-brand-darkBg/50 p-6 rounded-xl border border-brand-border hover:border-brand-500/30 transition-all">
+                            <h4 class="text-lg font-bold text-brand-500 mb-2"><i class="fa-solid fa-clock mr-2"></i>የለንደን እና ኒውዮርክ ክፍለ-ጊዜዎች (Sessions)</h4>
+                            <p class="text-gray-300 text-sm leading-relaxed">
+                                ፎሬክስ በቀን 24 ሰአት ክፍት ቢሆንም ከፍተኛ እንቅስቃሴ እና ፈሳሽነት (Volatility) የሚኖረው **London Session** እና **New York Session** በሚከፈቱበት ሰአት ነው። እነዚህ ሁለት ክፍለ ጊዜዎች እርስ በእርስ በሚደራረቡበት ወቅት (Overlap) ምርጥ ትሬዶችን ለማግኘት ምቹ ነው።
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Forex Simulator -->
+        <section id="simulator" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3 py-1 bg-brand-500/10 text-brand-500 border border-brand-500/20 rounded-full text-xs font-semibold uppercase tracking-wider">ተግባራዊ ልምምድ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">የቀጥታ ገበያ ሙከራ ሲሙሌተር</h2>
+                <p class="text-gray-400">ሳይሳሳቱ አይማሩም! እዚህ ምንም እውነተኛ ገንዘብ ሳያጡ በምናባዊ ካፒታል የመግዛት እና የመሸጥ ሙከራዎችን በተግባር ያድርጉ።</p>
+            </div>
+
+            <div class="bg-brand-cardBg border border-brand-border rounded-2xl p-6 shadow-2xl grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <!-- Left Sidebar: Controls -->
+                <div class="space-y-6">
+                    <h3 class="text-xl font-bold border-b border-brand-border pb-3 flex items-center justify-between">
+                        <span><i class="fa-solid fa-sliders mr-2 text-brand-500"></i>ትዕዛዝ ማስተካከያ</span>
+                        <span class="text-xs bg-brand-500/10 text-brand-500 px-2 py-0.5 rounded border border-brand-500/20">DEMO ACCOUNT</span>
+                    </h3>
+
+                    <!-- Demo Balance -->
+                    <div class="bg-brand-darkBg/60 p-4 rounded-xl border border-brand-border flex justify-between items-center">
+                        <div>
+                            <p class="text-xs text-gray-500 uppercase tracking-wider">የአካውንት ቀሪ ሂሳብ (Balance)</p>
+                            <h4 class="text-2xl font-black text-white mt-1" id="sim-balance">$10,000.00</h4>
+                        </div>
+                        <button onclick="resetSimulator()" class="p-2 bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white rounded-lg transition-all" title="ሂሳብን እንደገና አስጀምር">
+                            <i class="fa-solid fa-rotate"></i>
+                        </button>
+                    </div>
+
+                    <!-- Active Trade Position Info -->
+                    <div id="active-trade-box" class="bg-brand-darkBg/40 p-4 rounded-xl border border-dashed border-brand-border hidden">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gray-400" id="trade-type-badge">BUY Position</span>
+                            <span class="text-xs font-bold font-mono px-2 py-0.5 rounded" id="trade-pnl-badge">$0.00</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div><span class="text-gray-500">የገባንበት ዋጋ:</span> <span id="entry-price-val" class="font-bold">1.1020</span></div>
+                            <div><span class="text-gray-500">የአሁኑ ዋጋ:</span> <span id="current-price-val" class="font-bold">1.1020</span></div>
+                        </div>
+                        <button onclick="closePosition()" class="w-full mt-3 py-2 bg-red-600 hover:bg-red-700 text-white font-bold rounded-lg text-xs transition-all">
+                            ፖዚሽን ዝጋ (Close Position)
+                        </button>
+                    </div>
+
+                    <!-- Market Order Setup -->
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs text-gray-400 mb-2 uppercase tracking-wider">የሎት መጠን (Lot Size)</label>
+                            <div class="flex items-center space-x-2">
+                                <button onclick="adjustLot(-0.1)" class="px-3 py-2 bg-brand-darkBg border border-brand-border rounded-lg hover:text-white hover:border-gray-500">-0.1</button>
+                                <input type="number" id="sim-lot" value="1.0" step="0.1" min="0.1" max="10" class="flex-grow text-center bg-brand-darkBg border border-brand-border rounded-lg py-2 font-bold text-white focus:outline-none focus:border-brand-500">
+                                <button onclick="adjustLot(0.1)" class="px-3 py-2 bg-brand-darkBg border border-brand-border rounded-lg hover:text-white hover:border-gray-500">+0.1</button>
+                            </div>
+                        </div>
+
+                        <!-- Buy and Sell Buttons -->
+                        <div class="grid grid-cols-2 gap-4 pt-2">
+                            <button onclick="openPosition('SELL')" class="bg-red-600/90 hover:bg-red-600 text-white font-black py-4 rounded-xl shadow-lg shadow-red-600/10 transition-transform active:scale-95 flex flex-col items-center">
+                                <span class="text-xs font-normal">SELL (ለመሸጥ)</span>
+                                <span class="text-lg" id="btn-sell-price">1.1020</span>
+                            </button>
+                            <button onclick="openPosition('BUY')" class="bg-brand-500/95 hover:bg-brand-500 text-brand-darkBg font-black py-4 rounded-xl shadow-lg shadow-brand-500/10 transition-transform active:scale-95 flex flex-col items-center">
+                                <span class="text-xs font-normal">BUY (ለመግዛት)</span>
+                                <span class="text-lg" id="btn-buy-price">1.1023</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Canvas Area: Live Chart Simulation -->
+                <div class="lg:col-span-2 flex flex-col h-[400px] lg:h-auto min-h-[350px]">
+                    <div class="flex justify-between items-center mb-4">
+                        <div class="flex items-center space-x-3">
+                            <span class="text-lg font-bold">EUR/USD</span>
+                            <span class="text-xs bg-emerald-500/10 text-brand-500 px-2 py-0.5 rounded border border-emerald-500/20 font-bold" id="market-status">ገበያው ክፍት ነው</span>
+                        </div>
+                        <div class="flex space-x-2 text-xs text-gray-500">
+                            <span>ከፍተኛ: <span id="high-price" class="text-brand-500 font-bold">1.1050</span></span>
+                            <span>|</span>
+                            <span>ዝቅተኛ: <span id="low-price" class="text-red-500 font-bold">1.0980</span></span>
+                        </div>
+                    </div>
+
+                    <!-- Custom Interactive SVG Chart Canvas -->
+                    <div class="relative flex-grow bg-brand-darkBg rounded-xl border border-brand-border overflow-hidden p-2 flex items-center justify-center">
+                        <svg id="chart-svg" class="w-full h-full" viewBox="0 0 600 300" preserveAspectRatio="none">
+                            <!-- SVG Grid Lines -->
+                            <line x1="0" y1="50" x2="600" y2="50" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="5,5" />
+                            <line x1="0" y1="100" x2="600" y2="100" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="5,5" />
+                            <line x1="0" y1="150" x2="600" y2="150" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="5,5" />
+                            <line x1="0" y1="200" x2="600" y2="200" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="5,5" />
+                            <line x1="0" y1="250" x2="600" y2="250" stroke="#1f2937" stroke-width="0.5" stroke-dasharray="5,5" />
+
+                            <!-- Simulated Candlestick Chart Path will be drawn dynamically via JS -->
+                            <g id="chart-candles-group"></g>
+                            
+                            <!-- Current Price Horizontal line -->
+                            <line id="price-line" x1="0" y1="150" x2="600" y2="150" stroke="#22c55e" stroke-width="1" stroke-dasharray="3,3" />
+                            <!-- Entry Price horizontal line -->
+                            <line id="entry-line" x1="0" y1="150" x2="600" y2="150" stroke="#eab308" stroke-width="1" stroke-dasharray="2,2" class="hidden" />
+                        </svg>
+                        
+                        <!-- Floating Price Indicator badge -->
+                        <div class="absolute right-4 bg-brand-500 text-brand-darkBg text-xs font-mono font-bold px-2 py-1 rounded shadow-lg transition-all" id="current-chart-price-badge" style="top: 135px;">
+                            1.1022
+                        </div>
+                    </div>
+                    <div class="mt-2 text-center">
+                        <p class="text-[10px] text-gray-500"><i class="fa-solid fa-info-circle mr-1"></i>የዋጋ እንቅስቃሴዎች በፍፁም የዘፈቀደ (Simulated Random Walk) ሞዴል የተመሰረቱ ናቸው።</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Position Size / Risk Calculator -->
+        <section id="calculator" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3 py-1 bg-brand-500/10 text-brand-500 border border-brand-500/20 rounded-full text-xs font-semibold uppercase tracking-wider">የስጋት ቁጥጥር መሣሪያ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">የስጋት እና የሎት መጠን ማስያ (Position Size Calculator)</h2>
+                <p class="text-gray-400">ትሬዲንግ ከመጀመርዎ በፊት በአንድ ንግድ ላይ ምን ያህል የገንዘብ ኪሳራ እና የሎት መጠን መጠቀም እንዳለብዎት በሳይንሳዊ መልኩ ያሰሉ!</p>
+            </div>
+
+            <div class="bg-brand-cardBg border border-brand-border rounded-2xl p-6 sm:p-8 max-w-4xl mx-auto shadow-2xl grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Inputs Form -->
+                <div class="space-y-4">
+                    <h3 class="text-lg font-bold border-b border-brand-border pb-2 text-white"><i class="fa-solid fa-keyboard mr-2 text-brand-500"></i>መለኪያዎችን ያስገቡ</h3>
+                    
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">የአካውንትዎ ጠቅላላ መጠን (Account Balance - USD)</label>
+                        <input type="number" id="calc-balance" value="5000" class="w-full bg-brand-darkBg border border-brand-border rounded-lg px-4 py-2 font-bold text-white focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">ለመጋለጥ የፈለጉት የስጋት መጠን (Risk %)</label>
+                        <select id="calc-risk" class="w-full bg-brand-darkBg border border-brand-border rounded-lg px-4 py-2 font-bold text-white focus:outline-none focus:border-brand-500">
+                            <option value="1" selected>1% (እጅግ በጣም አስተማማኝ)</option>
+                            <option value="2">2% (መካከለኛ ስጋት)</option>
+                            <option value="3">3% (ከፍተኛ ስጋት)</option>
+                            <option value="5">5% (እጅግ ከፍተኛ ስጋት)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">ሊያጡት የወሰኑት ፒፕ (Stop Loss in Pips)</label>
+                        <input type="number" id="calc-sl" value="20" class="w-full bg-brand-darkBg border border-brand-border rounded-lg px-4 py-2 font-bold text-white focus:outline-none focus:border-brand-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs text-gray-400 mb-1">የምንዛሬ ጥንድ አይነት (Currency Pair)</label>
+                        <select id="calc-pair" class="w-full bg-brand-darkBg border border-brand-border rounded-lg px-4 py-2 font-bold text-white focus:outline-none focus:border-brand-500">
+                            <option value="10">EUR/USD ($10.00 Per Standard Lot/Pip)</option>
+                            <option value="10">GBP/USD ($10.00 Per Standard Lot/Pip)</option>
+                            <option value="10">XAU/USD (Gold) ($10.00 Per Standard Lot/Pip)</option>
+                            <option value="9">USD/JPY (~$9.00 Per Standard Lot/Pip)</option>
+                        </select>
+                    </div>
+
+                    <button onclick="calculateRisk()" class="w-full bg-brand-500 hover:bg-brand-600 text-brand-darkBg font-bold py-3 rounded-lg transition-all shadow-lg shadow-brand-500/10">
+                        አስላ (Calculate Size)
+                    </button>
+                </div>
+
+                <!-- Results Output Grid -->
+                <div class="bg-brand-darkBg/60 border border-brand-border rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-lg font-bold border-b border-brand-border pb-2 text-white mb-6"><i class="fa-solid fa-receipt mr-2 text-brand-500"></i>የስሌት ውጤቶች</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex justify-between items-center">
+                                <span class="text-sm text-gray-400">ሊያጡ የሚችሉት ገንዘብ (Risk Capital)</span>
+                                <span id="res-risk-usd" class="text-xl font-bold text-red-500 font-mono">$50.00</span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-brand-border/40 pt-4">
+                                <span class="text-sm text-gray-400">የተመከረ የሎት መጠን (Recommended Lot Size)</span>
+                                <span id="res-lot-size" class="text-2xl font-black text-brand-500 font-mono">0.25 Lots</span>
+                            </div>
+                            <div class="flex justify-between items-center border-t border-brand-border/40 pt-4">
+                                <span class="text-sm text-gray-400">የሎት አይነት (Suggested Trade Type)</span>
+                                <span id="res-lot-type" class="text-sm font-semibold text-white">Micro/Mini Lots</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6 bg-brand-500/5 border border-brand-500/10 p-3 rounded-lg">
+                        <p class="text-xs text-brand-500 leading-relaxed text-center">
+                            <i class="fa-solid fa-triangle-exclamation mr-1"></i> የስሌቱን ውጤት ተጠቅመው አካውንትዎ ላይ ምንም አይነት የስሜታዊነት ተፅዕኖ ሳያደርጉ ማስተዳደር ይችላሉ።
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Knowledge Test Quiz Module -->
+        <section id="quiz" class="mb-20">
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <span class="px-3 py-1 bg-brand-500/10 text-brand-500 border border-brand-500/20 rounded-full text-xs font-semibold uppercase tracking-wider">እራስን መፈተኛ</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold mt-2 mb-4">የእውቀት መፈተኛ ጥያቄዎች</h2>
+                <p class="text-gray-400">የትምህርቱን ይዘቶች በደንብ እንደተረዱ እራስዎን ይፈትሹ። ሁሉንም ካለፉ የሙያውን ሰርተፍኬት ለመቀበል ዝግጁ ነዎት!</p>
+            </div>
+
+            <div class="bg-brand-cardBg border border-brand-border rounded-2xl p-6 sm:p-10 max-w-3xl mx-auto shadow-2xl">
+                <!-- Quiz Area Content dynamically modified -->
+                <div id="quiz-box">
+                    <div class="flex justify-between items-center mb-6">
+                        <span id="quiz-progress" class="text-sm text-gray-400 font-semibold">ጥያቄ 1 ከ 4</span>
+                        <span id="quiz-score" class="text-xs bg-brand-500/10 text-brand-500 px-3 py-1 rounded border border-brand-500/20 font-bold">ውጤት: 0/4</span>
+                    </div>
+
+                    <h3 id="quiz-question" class="text-lg sm:text-xl font-bold mb-6 text-white leading-relaxed">
+                        የአለም ዋነኛው እና ትልቁ የገንዘብ ጥንድ (Currency Pair) የትኛው ነው?
+                    </h3>
+
+                    <!-- Choice Options -->
+                    <div class="space-y-3" id="quiz-options">
+                        <!-- Options generated by JS -->
+                    </div>
+
+                    <div class="mt-8 flex justify-end space-x-3">
+                        <button onclick="nextQuestion()" id="quiz-next-btn" class="hidden bg-brand-500 hover:bg-brand-600 text-brand-darkBg font-bold px-6 py-3 rounded-lg transition-all">
+                            የሚቀጥለው ጥያቄ <i class="fa-solid fa-arrow-right ml-1"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Quiz Completion Box (Hidden Initially) -->
+                <div id="quiz-result-box" class="hidden text-center py-8 space-y-6">
+                    <div class="w-20 h-20 bg-brand-500/10 text-brand-500 rounded-full flex items-center justify-center text-4xl mx-auto">
+                        <i class="fa-solid fa-trophy"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-black mb-2">መልካም ቆይታ!</h3>
+                        <p id="quiz-final-score" class="text-lg text-gray-300">አጠቃላይ ነጥብዎ: <strong>3/4 (75%)</strong></p>
+                        <p id="quiz-feedback" class="text-sm text-gray-400 mt-2">በጣም ድንቅ ነው! የፎሬክስ ገበያ መሰረታዊ ነገሮችን በሚገባ ተገንዝበዋል።</p>
+                    </div>
+                    <button onclick="restartQuiz()" class="bg-brand-500 hover:bg-brand-600 text-brand-darkBg font-bold px-6 py-3 rounded-lg transition-all">
+                        እንደገና ጀምር
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Kaleab Trader -->
+        <section id="about" class="mb-20 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center bg-brand-cardBg border border-brand-border rounded-2xl p-6 sm:p-10 shadow-xl">
+            <div>
+                <span class="px-3 py-1 bg-brand-500/10 text-brand-500 border border-brand-500/20 rounded-full text-xs font-semibold uppercase tracking-wider">ስለ ባለሙያው</span>
+                <h2 class="text-3xl font-extrabold mt-2 mb-6">ካሌብ ትሬደር (Kaleab Trader) ማን ነው?</h2>
+                <div class="space-y-4 text-gray-300 text-sm sm:text-base leading-relaxed">
+                    <p>
+                        እኔ ካሌብ ትሬደር እባላለሁ። ላለፉት 5+ አመታት በፎሬክስ እና በተለያዩ ፋይናንሺያል ገበያዎች ላይ ሙሉ ጊዜዬን ሰጥቼ የምገበያይ ትሬደር እና የግል አሰልጣኝ (Mentor) ነኝ። 
+                    </p>
+                    <p>
+                        በዚህ ረጅም የስኬት እና ውድቀት ጉዞዬ ውስጥ ያገኘኋቸውን ጠቃሚ እና እውነተኛ የገበያ ህጎች፣ የባንኮችን እንቅስቃሴዎች መከታተያ ስልቶች (SMC) እና ጠንካራ የትሬዲንግ ስነ-ልቦና እውቀቶችን ለወጣቶች ለማካፈል ይህንን መድረክ አዘጋጅቻለሁ።
+                    </p>
+                    <p>
+                        አላማዬ ወጣቶች በተዛባ መረጃ ገንዘባቸውን ከመበተን ወጥተው እውነተኛ የገበያ ተንታኝ እና ራሳቸውን የቻሉ ትርፋማ ትሬደሮች እንዲሆኑ ማብቃት ነው።
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex flex-col space-y-6">
+                <div class="bg-brand-darkBg/60 p-6 rounded-xl border border-brand-border flex items-start space-x-4">
+                    <div class="text-brand-500 text-2xl mt-1"><i class="fa-solid fa-users"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white mb-1">ከ 2,000+ በላይ ተማሪዎች</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">በተለያዩ የማህበራዊ ሚዲያ ቻናሎቻችን እና በቀጥታ ስልጠናዎቻችን በኢትዮጵያ ውስጥ የፎሬክስ ትምህርትን የተማሩ ተማሪዎች አፍርተናል።</p>
+                    </div>
+                </div>
+                <div class="bg-brand-darkBg/60 p-6 rounded-xl border border-brand-border flex items-start space-x-4">
+                    <div class="text-brand-500 text-2xl mt-1"><i class="fa-solid fa-award"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white mb-1">እውነተኛ የገበያ ስልት</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">ምንም የተጋነነ ወይም ሀሰተኛ የተስፋ ቃል ሳይኖር፣ ተፈጥሯዊውን የገበያ ውጣ ውረድ በመተንተን ትክክለኛውን የስጋት መከላከያ መንገዶች እናስተምራለን።</p>
+                    </div>
+                </div>
+                <div class="bg-brand-darkBg/60 p-6 rounded-xl border border-brand-border flex items-start space-x-4">
+                    <div class="text-brand-500 text-2xl mt-1"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div>
+                        <h4 class="font-bold text-white mb-1">የግል እገዛ እና ድጋፍ (1-on-1 Mentorship)</h4>
+                        <p class="text-xs text-gray-400 leading-relaxed">ትምህርቱ ከተጠናቀቀ በኋላም እንኳን አብረን ገበያውን የምንመረምርበት እና ጥያቄዎችዎን በቀጥታ የምመልስበት የድጋፍ መረብ አለን።</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIP Channel / Contact Section -->
+        <section id="contact" class="max-w-4xl mx-auto bg-[radial-gradient(ellipse_at_bottom_right,_var(--tw-gradient-stops))] from-brand-900/30 via-brand-cardBg to-brand-cardBg border border-brand-border rounded-2xl p-8 sm:p-12 shadow-2xl relative overflow-hidden">
+            <div class="absolute top-0 right-0 w-40 h-40 bg-brand-500/10 rounded-full blur-3xl"></div>
+            <div class="relative z-10 text-center space-y-6">
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">VIP የትሬዲንግ ሲግናል እና ስልጠና ቻናል ይረቁ!</h2>
+                <p class="text-gray-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+                    ወደ ቪአይፒ (VIP Premium Telegram Group) በመቀላቀል በየቀኑ የምንገበያይባቸውን የንግድ እቅዶች፣ ከፍተኛ ትክክለኛነት ያላቸውን የሲግናሎች ስብስብ እና የሳምንቱን ትንተናዎች በቀጥታ ያግኙ።
+                </p>
+
+                <div class="flex flex-col sm:flex-row justify-center items-center gap-4 pt-4">
+                    <a href="https://t.me/KaleabTrader" target="_blank" class="w-full sm:w-auto bg-brand-500 hover:bg-brand-600 text-brand-darkBg font-black px-8 py-4 rounded-xl shadow-lg shadow-brand-500/35 transition-transform hover:scale-105 inline-flex items-center justify-center">
+                        <i class="fa-brands fa-telegram mr-2 text-xl"></i> ቴሌግራም ላይ አግኙኝ (Telegram Chat)
+                    </a>
+                    <a href="#courses" class="w-full sm:w-auto border border-brand-border hover:border-gray-500 bg-brand-darkBg/60 text-white font-bold px-8 py-4 rounded-xl transition-all">
+                        ትምህርቱን በነጻ ጀምር
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Custom Floating Alert Modal for No Alert Rule -->
+    <div id="custom-alert" class="fixed bottom-6 right-6 bg-brand-cardBg border border-brand-500 rounded-xl p-4 shadow-2xl max-w-sm z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="flex items-start space-x-3">
+            <div class="text-brand-500 text-xl" id="alert-icon-box">
+                <i class="fa-solid fa-circle-check"></i>
+            </div>
+            <div>
+                <h4 class="font-bold text-white text-sm" id="alert-title">መልእክት</h4>
+                <p class="text-xs text-gray-400 mt-1 leading-relaxed" id="alert-message">ይህ የማሳወቂያ መልእክት ነው።</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-brand-darkBg border-t border-brand-border py-8 px-4 sm:px-8 text-center text-xs text-gray-500 space-y-4">
+        <p class="max-w-2xl mx-auto leading-relaxed">
+            <strong>የስጋት ማስጠንቀቂያ (Risk Warning)፦</strong> ፎሬክስ እና የፋይናንሺያል ገበያዎች ትሬዲንግ ከፍተኛ የሆነ የስጋት ደረጃ አላቸው። ካለዎት የካፒታል መጠን በላይ ሊያጡ ስለሚችሉ፣ ሁልጊዜም ሙሉ እውቀቱን ይዘው እና በራስዎ ተገቢውን ጥናት አድርገው እንዲገቡ እናሳስባለን።
+        </p>
+        <p class="border-t border-brand-border/40 pt-4">
+            &copy; 2026 Kaleab Trader. መብቱ በህግ የተጠበቀ ነው።
+        </p>
+    </footer>
+
+    <!-- Script Block for Entire Website Functionality -->
+    <script>
+        // Toggle mobile menu view
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('menu-icon');
+            if(menu.classList.contains('hidden')) {
+                menu.classList.remove('hidden');
+                icon.className = "fa-solid fa-xmark text-2xl";
+            } else {
+                menu.classList.add('hidden');
+                icon.className = "fa-solid fa-bars text-2xl";
+            }
+        }
+
+        // Custom notification system (replacing standard alert)
+        function showAlert(title, message, isSuccess = true) {
+            const alertBox = document.getElementById('custom-alert');
+            const alertTitle = document.getElementById('alert-title');
+            const alertMessage = document.getElementById('alert-message');
+            const iconBox = document.getElementById('alert-icon-box');
+
+            alertTitle.textContent = title;
+            alertMessage.textContent = message;
+
+            if(isSuccess) {
+                alertBox.classList.remove('border-red-500');
+                alertBox.classList.add('border-brand-500');
+                iconBox.innerHTML = `<i class="fa-solid fa-circle-check text-brand-500"></i>`;
+            } else {
+                alertBox.classList.remove('border-brand-500');
+                alertBox.classList.add('border-red-500');
+                iconBox.innerHTML = `<i class="fa-solid fa-circle-exclamation text-red-500"></i>`;
+            }
+
+            // Slide up and make visible
+            alertBox.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            
+            // Auto hide after 4 seconds
+            setTimeout(() => {
+                alertBox.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 4000);
+        }
+
+        // Switch Tabs for Educational Material
+        function switchTab(tabName) {
+            // Content divs
+            document.getElementById('content-beginner').classList.add('hidden');
+            document.getElementById('content-intermediate').classList.add('hidden');
+            document.getElementById('content-advanced').classList.add('hidden');
+
+            // Tab Buttons styling
+            const tabs = ['beginner', 'intermediate', 'advanced'];
+            tabs.forEach(t => {
+                const tabBtn = document.getElementById(`tab-${t}`);
+                tabBtn.className = "flex-1 min-w-[120px] py-3 px-4 rounded-lg font-bold text-sm transition-all text-gray-400 hover:text-white";
+            });
+
+            // Activate chosen one
+            document.getElementById(`content-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.className = "flex-1 min-w-[120px] py-3 px-4 rounded-lg font-bold text-sm transition-all bg-brand-500 text-brand-darkBg";
+        }
+
+        // Interactive Market Simulator Engine
+        let balance = 10000.00;
+        let currentPrice = 1.1020;
+        let priceHistory = [1.1010, 1.1015, 1.1008, 1.1012, 1.1024, 1.1018, 1.1022, 1.1019, 1.1020];
+        let maxHistoryPoints = 25;
+        let currentPosition = null; // { type: 'BUY' | 'SELL', entryPrice: number, lotSize: number }
+
+        // Start random fluctuations
+        function updateMarketPrice() {
+            // Random walk simulation
+            let change = (Math.random() - 0.495) * 0.0006; // slight tendency or random
+            currentPrice = parseFloat((currentPrice + change).toFixed(4));
+            
+            // Push to history
+            priceHistory.push(currentPrice);
+            if(priceHistory.length > maxHistoryPoints) {
+                priceHistory.shift();
+            }
+
+            // Update DOM buttons with Bid / Ask values (Ask is slightly higher)
+            const sellPrice = currentPrice.toFixed(4);
+            const buyPrice = (currentPrice + 0.0003).toFixed(4);
+            document.getElementById('btn-sell-price').textContent = sellPrice;
+            document.getElementById('btn-buy-price').textContent = buyPrice;
+            document.getElementById('current-price-val').textContent = sellPrice;
+
+            // Calculate High/Low
+            const high = Math.max(...priceHistory).toFixed(4);
+            const low = Math.min(...priceHistory).toFixed(4);
+            document.getElementById('high-price').textContent = high;
+            document.getElementById('low-price').textContent = low;
+
+            // Update PnL if there is a running position
+            if(currentPosition) {
+                let pipDiff = 0;
+                if(currentPosition.type === 'BUY') {
+                    pipDiff = (currentPrice - currentPosition.entryPrice) * 10000;
+                } else {
+                    pipDiff = (currentPosition.entryPrice - currentPrice) * 10000;
+                }
+                
+                // standard profit factor: 1 Pip = $10 per 1 standard lot
+                let profitLoss = pipDiff * 10 * currentPosition.lotSize;
+                currentPosition.currentProfit = profitLoss;
+
+                const pnlBadge = document.getElementById('trade-pnl-badge');
+                pnlBadge.textContent = (profitLoss >= 0 ? '+' : '') + '$' + profitLoss.toFixed(2);
+                if(profitLoss >= 0) {
+                    pnlBadge.className = "text-xs font-bold font-mono px-2 py-0.5 rounded bg-brand-500/10 text-brand-500 border border-brand-500/20";
+                } else {
+                    pnlBadge.className = "text-xs font-bold font-mono px-2 py-0.5 rounded bg-red-500/10 text-red-500 border border-red-500/20";
+                }
+            }
+
+            // Redraw the SVG graph
+            drawChart();
+        }
+
+        // Adjust Lot size input safely
+        function adjustLot(value) {
+            let input = document.getElementById('sim-lot');
+            let val = parseFloat(input.value) + value;
+            if(val < 0.1) val = 0.1;
+            if(val > 10) val = 10;
+            input.value = val.toFixed(1);
+        }
+
+        // Open trading Position
+        function openPosition(type) {
+            if(currentPosition) {
+                showAlert('ገደብ ማስጠንቀቂያ', 'እባክዎ መጀመሪያ ያለውን ንግድ (Active Position) ይዝጉ።', false);
+                return;
+            }
+
+            let lotInput = parseFloat(document.getElementById('sim-lot').value);
+            if(isNaN(lotInput) || lotInput <= 0) {
+                showAlert('ስህተት', 'እባክዎ ትክክለኛ የሎት መጠን ያስገቡ።', false);
+                return;
+            }
+
+            let finalEntryPrice = type === 'BUY' ? (currentPrice + 0.0003) : currentPrice;
+
+            currentPosition = {
+                type: type,
+                entryPrice: finalEntryPrice,
+                lotSize: lotInput,
+                currentProfit: 0.00
+            };
+
+            // Update box info
+            document.getElementById('trade-type-badge').textContent = `${type} Position (${lotInput} Lots)`;
+            document.getElementById('entry-price-val').textContent = finalEntryPrice.toFixed(4);
+            document.getElementById('active-trade-box').classList.remove('hidden');
+
+            // Draw line on entry
+            document.getElementById('entry-line').classList.remove('hidden');
+
+            showAlert('ንግድ ተጀምሯል', `${type} ትዕዛዝ በ ${finalEntryPrice.toFixed(4)} ተከፍቷል!`, true);
+        }
+
+        // Close trading Position
+        function closePosition() {
+            if(!currentPosition) return;
+
+            // Update Balance
+            balance = parseFloat((balance + currentPosition.currentProfit).toFixed(2));
+            document.getElementById('sim-balance').textContent = '$' + balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+
+            // Hide box
+            document.getElementById('active-trade-box').classList.add('hidden');
+            document.getElementById('entry-line').classList.add('hidden');
+
+            const finalProfit = currentPosition.currentProfit;
+            showAlert(
+                finalProfit >= 0 ? 'ትርፋማ ቆይታ!' : 'ንግድ ተዘግቷል',
+                finalProfit >= 0 
+                    ? `ኮንግራጁሌሽን! +$${finalProfit.toFixed(2)} ትርፍ አግኝተዋል።` 
+                    : `በዚህ ትሬድ ላይ -$${Math.abs(finalProfit).toFixed(2)} ኪሳራ አጋጥሞታል። ድጋሚ ይሞክሩ!`, 
+                finalProfit >= 0
+            );
+
+            currentPosition = null;
+        }
+
+        // Reset balance
+        function resetSimulator() {
+            if(currentPosition) {
+                closePosition();
+            }
+            balance = 10000.00;
+            document.getElementById('sim-balance').textContent = '$10,000.00';
+            showAlert('ዳግም ማስጀመር', 'ቀሪ ሂሳብዎ ወደ መጀመሪያው $10,000 ተመልሷል!', true);
+        }
+
+        // Generate SVG visualization of current candlesticks
+        function drawChart() {
+            const svg = document.getElementById('chart-svg');
+            const candlesGroup = document.getElementById('chart-candles-group');
+            candlesGroup.innerHTML = ''; // clear
+
+            const width = 600;
+            const height = 300;
+            
+            // Map prices to Y axis
+            const minPrice = Math.min(...priceHistory) - 0.0005;
+            const maxPrice = Math.max(...priceHistory) + 0.0005;
+            const priceRange = maxPrice - minPrice;
+
+            function getY(price) {
+                return height - ((price - minPrice) / priceRange) * height;
+            }
+
+            const pointsCount = priceHistory.length;
+            const candleWidth = (width / maxHistoryPoints) * 0.7;
+            const spacing = width / maxHistoryPoints;
+
+            // Draw candles
+            for(let i = 0; i < pointsCount; i++) {
+                const x = i * spacing + (spacing - candleWidth) / 2;
+                const openVal = i === 0 ? priceHistory[0] : priceHistory[i - 1];
+                const closeVal = priceHistory[i];
+                
+                const yOpen = getY(openVal);
+                const yClose = getY(closeVal);
+                
+                // Wick
+                const highVal = Math.max(openVal, closeVal) + (Math.random() * 0.0002);
+                const lowVal = Math.min(openVal, closeVal) - (Math.random() * 0.0002);
+                
+                const yHigh = getY(highVal);
+                const yLow = getY(lowVal);
+
+                const isBullish = closeVal >= openVal;
+                const color = isBullish ? '#22c55e' : '#ef4444';
+
+                // Create wick element
+                const wick = document.createElementNS("http://www.w3.org/2000/svg", "line");
+                wick.setAttribute("x1", x + candleWidth / 2);
+                wick.setAttribute("y1", yHigh);
+                wick.setAttribute("x2", x + candleWidth / 2);
+                wick.setAttribute("y2", yLow);
+                wick.setAttribute("stroke", color);
+                wick.setAttribute("stroke-width", "1.5");
+                candlesGroup.appendChild(wick);
+
+                // Create body element
+                const body = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+                body.setAttribute("x", x);
+                body.setAttribute("y", Math.min(yOpen, yClose));
+                body.setAttribute("width", candleWidth);
+                body.setAttribute("height", Math.max(Math.abs(yClose - yOpen), 2)); // min 2px height
+                body.setAttribute("fill", color);
+                body.setAttribute("opacity", "0.85");
+                body.setAttribute("rx", "1");
+                candlesGroup.appendChild(body);
+            }
+
+            // Update horizontal active price lines
+            const activeY = getY(currentPrice);
+            const priceLine = document.getElementById('price-line');
+            priceLine.setAttribute("y1", activeY);
+            priceLine.setAttribute("y2", activeY);
+
+            // Floating badge positioning
+            const badge = document.getElementById('current-chart-price-badge');
+            badge.style.top = `${Math.min(Math.max(activeY - 12, 10), height - 30)}px`;
+            badge.textContent = currentPrice.toFixed(4);
+
+            // Update Entry Line if position is active
+            if(currentPosition) {
+                const entryLine = document.getElementById('entry-line');
+                const entryY = getY(currentPosition.entryPrice);
+                entryLine.setAttribute("y1", entryY);
+                entryLine.setAttribute("y2", entryY);
+            }
+        }
+
+        // Initialize Simulator update loop on load
+        window.onload = function() {
+            setInterval(updateMarketPrice, 1500); // refresh every 1.5 seconds
+            drawChart();
+            initQuiz();
+        }
+
+        // Position Size Calculator
+        function calculateRisk() {
+            let balance = parseFloat(document.getElementById('calc-balance').value);
+            let riskPercent = parseFloat(document.getElementById('calc-risk').value);
+            let pipsSL = parseFloat(document.getElementById('calc-sl').value);
+            let pipValueFactor = parseFloat(document.getElementById('calc-pair').value);
+
+            if(isNaN(balance) || balance <= 0 || isNaN(pipsSL) || pipsSL <= 0) {
+                showAlert('ስህተት', 'እባክዎ ሁሉንም መስኮች በትክክል ይሙሉ!', false);
+                return;
+            }
+
+            // Calculate dollars at risk
+            let riskDollars = balance * (riskPercent / 100);
+            
+            // Standard Lot Calculation: Risk / (SL * Pip Value for Standard Lot)
+            // standard lot pip value is typically $10 for pairs like EUR/USD
+            let recommendedLot = riskDollars / (pipsSL * pipValueFactor);
+
+            // Display results
+            document.getElementById('res-risk-usd').textContent = '$' + riskDollars.toFixed(2);
+            document.getElementById('res-lot-size').textContent = recommendedLot.toFixed(2) + ' Lots';
+
+            let typeStr = "Standard Lots";
+            if(recommendedLot < 0.1) {
+                typeStr = "Micro Lots (የማይክሮ ሎት)";
+            } else if (recommendedLot < 1.0) {
+                typeStr = "Mini Lots (የሚኒ ሎት)";
+            }
+            document.getElementById('res-lot-type').textContent = typeStr;
+
+            showAlert('ስሌቱ ተጠናቋል', 'ትክክለኛው የሎት መጠን ተሰልቷል!', true);
+        }
+
+        // Quiz Questions & Engine
+        const quizData = [
+            {
+                question: "1. ፎሬክስ (Forex) ማለት በአጭሩ ምን ማለት ነው?",
+                options: [
+                    "የአክሲዮኖችን ዋጋ መገበያያ ገበያ",
+                    "የአገራትን ገንዘቦች አንዱን በሌላው የመለወጫ ገበያ",
+                    "የዲጂታል እቃዎች መግዣ መድረክ",
+                    "የወርቅ ንግድ ብቻ የሚከናወንበት ገበያ"
+                ],
+                correct: 1
+            },
+            {
+                question: "2. በ EUR/USD ጥንድ ውስጥ 'EUR' ምን ተብሎ ይጠራል?",
+                options: [
+                    "Quote Currency (ተለዋጭ ገንዘብ)",
+                    "Secondary Currency (ሁለተኛ ደረጃ)",
+                    "Base Currency (ዋና መገበያያ ገንዘብ)",
+                    "Spread Currency (ስፕሬድ ገንዘብ)"
+                ],
+                correct: 2
+            },
+            {
+                question: "3. 'የአንድ በመቶ ህግ' (1% Rule) ዋና ጥቅም ምንድን ነው?",
+                options: [
+                    "ትሬድ ስንከፍት 1 ሎት ብቻ እንድንጠቀም ማድረግ",
+                    "በአንድ ትሬድ ከአጠቃላይ ካፒታል 1% በላይ ለአደጋ ባለማጋለጥ አካውንትን ከኪሳራ መጠበቅ",
+                    "በቀን 1% ትርፍ ብቻ እንድንሰራ መወሰን",
+                    "ለሁሉም ብሮከሮች 1% ኮሚሽን መክፈል"
+                ],
+                correct: 1
+            },
+            {
+                question: "4. ባንኮች እና ተቋማት የሚገቡበትን የትዕዛዝ ቀጠና ለመለየት የሚረዳው የላቀ ስልት የትኛው ነው?",
+                options: [
+                    "Moving Average Indicator",
+                    "Smart Money Concepts (SMC)",
+                    "Ranging Market Breakout",
+                    "Candlestick Counting"
+                ],
+                correct: 1
+            }
+        ];
+
+        let currentQuestionIdx = 0;
+        let score = 0;
+        let selectedOption = null;
+
+        function initQuiz() {
+            currentQuestionIdx = 0;
+            score = 0;
+            showQuestion();
+        }
+
+        function showQuestion() {
+            selectedOption = null;
+            document.getElementById('quiz-next-btn').classList.add('hidden');
+
+            const currentData = quizData[currentQuestionIdx];
+            document.getElementById('quiz-progress').textContent = `ጥያቄ ${currentQuestionIdx + 1} ከ ${quizData.length}`;
+            document.getElementById('quiz-score').textContent = `ውጤት: ${score}/${quizData.length}`;
+            document.getElementById('quiz-question').textContent = currentData.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = ''; // clear
+
+            currentData.options.forEach((opt, idx) => {
+                const button = document.createElement('button');
+                button.className = "w-full text-left bg-brand-darkBg/50 hover:bg-brand-darkBg border border-brand-border p-4 rounded-xl text-sm font-medium transition-all flex justify-between items-center";
+                button.innerHTML = `<span>${opt}</span> <span class="text-xs text-gray-500 font-mono">Option ${String.fromCharCode(65 + idx)}</span>`;
+                button.onclick = () => selectOption(idx, button);
+                optionsContainer.appendChild(button);
+            });
+        }
+
+        function selectOption(index, buttonElement) {
+            if(selectedOption !== null) return; // Prevent multiple clicks on the same question
+
+            selectedOption = index;
+            const currentData = quizData[currentQuestionIdx];
+            const optionsContainer = document.getElementById('quiz-options');
+            const buttons = optionsContainer.getElementsByTagName('button');
+
+            if(index === currentData.correct) {
+                // Correct answer
+                buttonElement.className = "w-full text-left bg-brand-500/10 border-brand-500 p-4 rounded-xl text-sm font-bold text-brand-500 transition-all flex justify-between items-center";
+                buttonElement.innerHTML += `<i class="fa-solid fa-check text-brand-500"></i>`;
+                score++;
+            } else {
+                // Wrong answer
+                buttonElement.className = "w-full text-left bg-red-500/10 border-red-500 p-4 rounded-xl text-sm font-bold text-red-500 transition-all flex justify-between items-center";
+                buttonElement.innerHTML += `<i class="fa-solid fa-xmark text-red-500"></i>`;
+                
+                // Show the correct answer
+                const correctButton = buttons[currentData.correct];
+                correctButton.className = "w-full text-left bg-brand-500/10 border-brand-500 p-4 rounded-xl text-sm font-bold text-brand-500 transition-all flex justify-between items-center";
+                correctButton.innerHTML += `<i class="fa-solid fa-check text-brand-500"></i>`;
+            }
+
+            // Disable all option buttons
+            for(let btn of buttons) {
+                btn.disabled = true;
+            }
+
+            // Show Next button
+            document.getElementById('quiz-next-btn').classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            currentQuestionIdx++;
+            if(currentQuestionIdx < quizData.length) {
+                showQuestion();
+            } else {
+                // End of quiz
+                document.getElementById('quiz-box').classList.add('hidden');
+                document.getElementById('quiz-result-box').classList.remove('hidden');
+                
+                // Final calculation
+                const pct = (score / quizData.length) * 100;
+                document.getElementById('quiz-final-score').innerHTML = `አጠቃላይ ነጥብዎ: <strong>${score}/${quizData.length} (${pct}%)</strong>`;
+
+                let feedback = "";
+                if(pct === 100) {
+                    feedback = "ድንቅ ዝግጅት! ሙሉ በሙሉ አልፈዋል። አሁን ወደ ገበያው ለመቀላቀል ዝግጁ ነዎት!";
+                } else if(pct >= 75) {
+                    feedback = "በጣም ጥሩ! የፎሬክስ መሰረታዊ እውቀቶችን በሚገባ ተረድተዋል።";
+                } else {
+                    feedback = "አይዞዎት! ትምህርቶቹን በድጋሚ በማንበብ የተሻለ ውጤት ማስመዝገብ ይችላሉ።";
+                }
+                document.getElementById('quiz-feedback').textContent = feedback;
+            }
+        }
+
+        function restartQuiz() {
+            document.getElementById('quiz-result-box').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            initQuiz();
+        }
+    </script>
+</body>
+</html>
